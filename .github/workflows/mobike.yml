@@ -1,0 +1,52 @@
+
+    
+  
+name: Pubblica MObike
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '21 4 * * *'
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: mobike-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/cache/restore@v4
+        with:
+          path: .mobike-cache
+          key: mobike-data-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: mobike-data-
+      - run: npm install --no-save --ignore-scripts --no-audit --no-fund leaflet@1.9.4
+      - run: python3 scripts/build.py
+      - uses: actions/cache/save@v4
+        with:
+          path: .mobike-cache
+          key: mobike-data-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
+

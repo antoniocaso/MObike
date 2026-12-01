@@ -1,0 +1,269 @@
+{
+  "source": "KML fornito dall’utente",
+  "points": [
+    {
+      "nome": "Via Berengario 51",
+      "lat": 44.6499969,
+      "lon": 10.9233271,
+      "descrizione": "Università Mo-Re/Foro Boario - 8 biciclette"
+    },
+    {
+      "nome": "Piazzola Bruni 24",
+      "lat": 44.6515812,
+      "lon": 10.933325,
+      "descrizione": "Tempio, fermata bus - 8 biciclette"
+    },
+    {
+      "nome": "Via Caduti in Guerra 127",
+      "lat": 44.6479656,
+      "lon": 10.9338407,
+      "descrizione": "Orto Botanico - 4 biciclette"
+    },
+    {
+      "nome": "Corso Canalchiaro 159",
+      "lat": 44.6430814,
+      "lon": 10.9213804,
+      "descrizione": "Fermata bus - 4 biciclette"
+    },
+    {
+      "nome": "Corso Canalgrande 28/30",
+      "lat": 44.6446195,
+      "lon": 10.928595,
+      "descrizione": "Università Mo-Re - 8 biciclette"
+    },
+    {
+      "nome": "Corso Canalgrande 103",
+      "lat": 44.6470755,
+      "lon": 10.9306602,
+      "descrizione": "Biblioteca Delfini - 8 biciclette"
+    },
+    {
+      "nome": "Piazza Cittadella 35",
+      "lat": 44.6540555,
+      "lon": 10.9177367,
+      "descrizione": "Sede Sindacati - 4 biciclette"
+    },
+    {
+      "nome": "Piazza Dante 3",
+      "lat": 44.6537234,
+      "lon": 10.9302351,
+      "descrizione": "Stazione Ferrovie dello Stato - 40 biciclette"
+    },
+    {
+      "nome": "Via Divisione Acqui",
+      "lat": 44.6457526,
+      "lon": 10.9493814,
+      "descrizione": "Questura - 4 biciclette"
+    },
+    {
+      "nome": "Via Emilia Ovest 87",
+      "lat": 44.6496926,
+      "lon": 10.9169434,
+      "descrizione": "Palazzo Europa - 4 biciclette"
+    },
+    {
+      "nome": "Via Emilia ovest 330",
+      "lat": 44.6531062,
+      "lon": 10.9100897,
+      "descrizione": "Parcheggio Parco Ferrari - 4 biciclette"
+    },
+    {
+      "nome": "Piazzetta degli Erri 2/4",
+      "lat": 44.6480706,
+      "lon": 10.9224802,
+      "descrizione": "4 biciclette"
+    },
+    {
+      "nome": "Via Fabriani 29",
+      "lat": 44.650567,
+      "lon": 10.919057,
+      "descrizione": "Stazione autocorriere - 8 biciclette"
+    },
+    {
+      "nome": "Via Newton",
+      "lat": 44.645067,
+      "lon": 10.895524,
+      "descrizione": "Quartiere 4 - 4 biciclette"
+    },
+    {
+      "nome": "Via Fontanelli 11",
+      "lat": 44.6516384,
+      "lon": 10.9253897,
+      "descrizione": "Parco Novi Sad - 4 biciclette"
+    },
+    {
+      "nome": "Via Galaverna 8",
+      "lat": 44.6552751,
+      "lon": 10.9145824,
+      "descrizione": "Uffici comunali - 4 biciclette"
+    },
+    {
+      "nome": "Via Giardini 157",
+      "lat": 44.6416257,
+      "lon": 10.9149981,
+      "descrizione": "Polizia Stradale - 4 biciclette"
+    },
+    {
+      "nome": "Via Gottardi",
+      "lat": 44.6313994,
+      "lon": 10.9498715,
+      "descrizione": "Parcheggio Università Mo-Re - 4 biciclette"
+    },
+    {
+      "nome": "Piazza Manzoni 11",
+      "lat": 44.6349191,
+      "lon": 10.9313355,
+      "descrizione": "Ferrovie provinciali - 4 biciclette"
+    },
+    {
+      "nome": "Viale Martiri Libertà 12/A",
+      "lat": 44.6438567,
+      "lon": 10.9310653,
+      "descrizione": "Teatro Storchi - 4 biciclette"
+    },
+    {
+      "nome": "Piazza Matteotti 158",
+      "lat": 44.6474252,
+      "lon": 10.9250819,
+      "descrizione": "4 biciclette"
+    },
+    {
+      "nome": "Viale Menotti 16",
+      "lat": 44.6436091,
+      "lon": 10.9341042,
+      "descrizione": "Fermata bus - 4 biciclette"
+    },
+    {
+      "nome": "Viale Menotti 137",
+      "lat": 44.6460841,
+      "lon": 10.9360112,
+      "descrizione": "Parcheggio Blu Parking ex-mercato ortofrutticolo - 8 biciclette"
+    },
+    {
+      "nome": "Novi Sad Superfice",
+      "lat": 44.6501186,
+      "lon": 10.9209077,
+      "descrizione": "Parcheggio superfice parco Novi Sad - 24 biciclette"
+    },
+    {
+      "nome": "Novi Sad meno 1",
+      "lat": 44.6509272,
+      "lon": 10.9221831,
+      "descrizione": "Parcheggio interrato meno1 parco Novi Sad - 8 biciclette"
+    },
+    {
+      "nome": "Novi Sad meno 2",
+      "lat": 44.6510359,
+      "lon": 10.9229529,
+      "descrizione": "Parcheggio interrato meno2 parco Novi Sad - 4 biciclette"
+    },
+    {
+      "nome": "Via Poletti 77",
+      "lat": 44.6494178,
+      "lon": 10.9365571,
+      "descrizione": "4 biciclette"
+    },
+    {
+      "nome": "Policlinico",
+      "lat": 44.6363878,
+      "lon": 10.9432612,
+      "descrizione": "Largo del Pozzo - 8 biciclette"
+    },
+    {
+      "nome": "Porta Nord 1",
+      "lat": 44.6557207,
+      "lon": 10.929702,
+      "descrizione": "Lato ovest - 8 biciclette"
+    },
+    {
+      "nome": "Porta Nord 2",
+      "lat": 44.6556849,
+      "lon": 10.9297724,
+      "descrizione": "Lato est - 8 biciclette"
+    },
+    {
+      "nome": "Via Puccini 163",
+      "lat": 44.642818,
+      "lon": 10.9421253,
+      "descrizione": "Parcheggio - 4 biciclette"
+    },
+    {
+      "nome": "Parco della Rimembranza",
+      "lat": 44.6409988,
+      "lon": 10.9281007,
+      "descrizione": "Monumento ai Caduti - 4 biciclette"
+    },
+    {
+      "nome": "Largo San Giorgio 70",
+      "lat": 44.6478183,
+      "lon": 10.9285332,
+      "descrizione": "Zona Piazza Roma - 4 biciclette"
+    },
+    {
+      "nome": "Via Santi 40",
+      "lat": 44.6565921,
+      "lon": 10.9171218,
+      "descrizione": "Uffici comunali - 4 biciclette"
+    },
+    {
+      "nome": "Via Santi 60",
+      "lat": 44.656823,
+      "lon": 10.9176368,
+      "descrizione": "Uffici comunali - 4 biciclette"
+    },
+    {
+      "nome": "Via Sant'Orsola 52",
+      "lat": 44.6510159,
+      "lon": 10.9288477,
+      "descrizione": "Ostello S. Filippo Neri - 4 biciclette"
+    },
+    {
+      "nome": "Via Scudari 8",
+      "lat": 44.6458938,
+      "lon": 10.926826,
+      "descrizione": "Municipio, Uffici comunali - 8 biciclette"
+    },
+    {
+      "nome": "Viale Sigonio 382",
+      "lat": 44.6392005,
+      "lon": 10.9238816,
+      "descrizione": "Parcheggio ex-AMCM - 40 biciclette"
+    },
+    {
+      "nome": "Piazza Tien an Men",
+      "lat": 44.6523363,
+      "lon": 10.9218645,
+      "descrizione": "8 biciclette"
+    },
+    {
+      "nome": "Viale Trento Trieste 127",
+      "lat": 44.6403103,
+      "lon": 10.9313529,
+      "descrizione": "4 biciclette"
+    },
+    {
+      "nome": "Viale Veneto 7",
+      "lat": 44.6481575,
+      "lon": 10.9203471,
+      "descrizione": "Palazzo dei Musei - 4 biciclette"
+    },
+    {
+      "nome": "Viale Veneto 51",
+      "lat": 44.64537,
+      "lon": 10.920087,
+      "descrizione": "4 biciclette"
+    },
+    {
+      "nome": "Viale Veneto 95",
+      "lat": 44.6437717,
+      "lon": 10.9200695,
+      "descrizione": "4 biciclette"
+    },
+    {
+      "nome": "Via Vignolese 671",
+      "lat": 44.6298151,
+      "lon": 10.9425283,
+      "descrizione": "Università Mo-Re - 4 biciclette"
+    }
+  ]
+}

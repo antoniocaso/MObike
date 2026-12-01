@@ -1,7 +1,7 @@
 import json, math, heapq, sys, datetime, collections, pathlib
 import osmium
 
-S,W,N,E=44.605,10.865,44.690,10.985
+S,W,N,E=44.560,10.780,44.745,11.015
 R=6371000
 
 def length(a,b):
@@ -98,6 +98,6 @@ def build(src,out):
     h=Extract(); h.apply_file(str(src),locations=True,idx='flex_mem')
     if len(h.features)<1000 or len(h.edges)<1000 or len(h.named)<100: raise ValueError('Estratto incompleto')
     order={'green':0,'water':1,'building':2,'rail':3,'road':4}; h.features.sort(key=lambda f:order[f['properties']['kind']]); ids={k:i for i,k in enumerate(h.coords)}
-    data={'schema':2,'source':'OpenStreetMap contributors / Geofabrik','license':'ODbL 1.0 – https://www.openstreetmap.org/copyright','generated_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'bounds':[S,W,N,E],'map':{'type':'FeatureCollection','features':h.features},'graph':{'nodes':list(h.coords.values()),'edges':[[ids[a],ids[b],round(d,2)] for (a,b),d in h.edges.items()]},'streets':[[name,street_center(parts)] for name,parts in sorted(h.named.items())],'addresses':[list(a) for a in sorted(h.addresses)]}
+    data={'schema':2,'source':'OpenStreetMap contributors / Estratti OpenStreetMap Italia (Wikimedia Italia)','license':'ODbL 1.0 – https://www.openstreetmap.org/copyright','generated_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'bounds':[S,W,N,E],'map':{'type':'FeatureCollection','features':h.features},'graph':{'nodes':list(h.coords.values()),'edges':[[ids[a],ids[b],round(d,2)] for (a,b),d in h.edges.items()]},'streets':[[name,street_center(parts)] for name,parts in sorted(h.named.items())],'addresses':[list(a) for a in sorted(h.addresses)]}
     pathlib.Path(out).write_text(json.dumps(data,ensure_ascii=False,separators=(',',':')),encoding='utf-8'); print(f"Cartografia: {len(h.features)} elementi; {len(h.edges)} archi; {len(h.named)} strade; {len(h.addresses)} civici")
 if __name__=='__main__': build(*sys.argv[1:])

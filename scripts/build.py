@@ -22,21 +22,27 @@ try:
     previous={'source':'Google My Maps – KML originale','checked_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'points':points}; print(f'KML aggiornato: {len(points)} punti')
 except Exception as exc: print(f'::warning::KML non aggiornato: {exc}. Uso ultimi dati validi.')
 save(station_cache,previous); shutil.copyfile(station_cache,DIST/'postazioni.json')
-# Static OSM extracts: no Overpass dependency. Keep the last complete bundle.
+# Use only the municipal PBF committed to this repository. No regional downloads.
 import subprocess, tempfile
-map_cache=STATE/'modena-v2.json'; days=30*86400
-if not map_cache.exists() or time.time()-map_cache.stat().st_mtime>days:
-    try:
-        with tempfile.TemporaryDirectory() as tmp:
-            tmp=pathlib.Path(tmp); regional=tmp/'region.osm.pbf'; city=tmp/'modena.osm.pbf'; output=tmp/'modena.json'
-            subprocess.run(['curl','--fail','--location','--retry','2','--retry-delay','5','--connect-timeout','20','--max-time','420','-o',str(regional),'https://download.geofabrik.de/europe/italy/nord-est-latest.osm.pbf'],check=True)
-            subprocess.run(['osmium','extract','-b','10.865,44.605,10.985,44.690','-s','complete_ways',str(regional),'-o',str(city)],check=True,timeout=240)
-            subprocess.run([sys.executable,str(ROOT/'scripts/cartografia.py'),str(city),str(output)],check=True,timeout=240)
-            shutil.copyfile(output,map_cache.with_suffix('.tmp')); map_cache.with_suffix('.tmp').replace(map_cache)
-    except Exception as exc: print(f'::warning::Cartografia Geofabrik non generata: {exc}.')
-if map_cache.exists(): shutil.copyfile(map_cache,DIST/'maps/modena.json')
+city=ROOT/'data'/'modena.osm.pbf'
+generator=ROOT/'scripts'/'cartografia.py'
+if not city.is_file():
+    raise FileNotFoundError('Manca data/modena.osm.pbf nel repository')
+key=hashlib.sha256(city.read_bytes()+generator.read_bytes()).hexdigest()
+map_cache=STATE/'modena-comune.json'; key_file=STATE/'modena-comune.sha256'
+if not map_cache.exists() or not key_file.exists() or key_file.read_text().strip()!=key:
+    print(f'Estratto comunale locale: {city.stat().st_size/1024**2:.2f} MiB',flush=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        output=pathlib.Path(tmp)/'modena.json'
+        subprocess.run([sys.executable,str(generator),str(city),str(output)],check=True,timeout=240)
+        bundle=load(output)
+        if len(bundle['map']['features'])<1000 or len(bundle['graph']['edges'])<1000:
+            raise ValueError('Cartografia comunale incompleta')
+        shutil.copyfile(output,map_cache.with_suffix('.tmp')); map_cache.with_suffix('.tmp').replace(map_cache)
+        key_file.write_text(key)
 else:
-    save(DIST/'maps/modena.json',{'schema':2,'map':{'type':'FeatureCollection','features':[]},'graph':{'nodes':[],'edges':[]},'streets':[],'addresses':[]}); print('::warning::Cartografia e routing offline non disponibili; sarà ritentata al prossimo aggiornamento.')
+    print('Cartografia comunale invariata: riuso cache',flush=True)
+shutil.copyfile(map_cache,DIST/'maps/modena.json')
 # Local Leaflet is downloaded by the workflow; no CDN dependency on iPhone.
 vendor=DIST/'vendor'; vendor.mkdir(exist_ok=True); src=ROOT/'node_modules'/'leaflet';
 for f in ['leaflet.js','leaflet.css']: shutil.copyfile(src/'dist'/f,vendor/f)

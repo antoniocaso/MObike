@@ -22,34 +22,29 @@ try:
     previous={'source':'Google My Maps – KML originale','checked_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'points':points}; print(f'KML aggiornato: {len(points)} punti')
 except Exception as exc: print(f'::warning::KML non aggiornato: {exc}. Uso ultimi dati validi.')
 save(station_cache,previous); shutil.copyfile(station_cache,DIST/'postazioni.json')
-map_cache=STATE/'modena.geojson'; days=30*86400
+# Static OSM extracts: no Overpass dependency. Keep the last complete bundle.
+import subprocess, tempfile
+map_cache=STATE/'modena-v2.json'; days=30*86400
 if not map_cache.exists() or time.time()-map_cache.stat().st_mtime>days:
-    bbox=','.join(map(str,BOX)); query=f'''[out:json][timeout:120];(way[highway]({bbox});way[building]({bbox});way[leisure~"^(park|garden|recreation_ground)$"]({bbox});way[natural=water]({bbox});way[waterway]({bbox});way[railway~"^(rail|light_rail)$"]({bbox}););out geom;'''
-    for endpoint in ['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter']:
-        try:
-            raw=download(endpoint,urllib.parse.urlencode({'data':query}).encode(),timeout=155); result=json.loads(raw); features=[]
-            if result.get('remark'): raise ValueError(result['remark'])
-            for e in result.get('elements',[]):
-                t=e.get('tags',{}); coords=[[round(c['lon'],6),round(c['lat'],6)] for c in e.get('geometry',[]) if 'lat' in c and 'lon' in c];
-                if len(coords)<2: continue
-                if 'highway' in t: kind='road'
-                elif 'building' in t: kind='building'
-                elif 'leisure' in t: kind='green'
-                elif 'waterway' in t or t.get('natural')=='water': kind='water'
-                else: kind='rail'
-                polygon=kind in ('building','green','water') and len(coords)>=4 and coords[0]==coords[-1] and 'waterway' not in t
-                if kind in ('building','green') and not polygon: continue
-                features.append({'type':'Feature','properties':{'kind':kind,**({'type':t['highway']} if kind=='road' else {}),**({'name':t['name']} if kind=='road' and t.get('name') else {})},'geometry':{'type':'Polygon' if polygon else 'LineString','coordinates':[coords] if polygon else coords}})
-            if len(features)<1000: raise ValueError('Cartografia incompleta')
-            order={'green':0,'water':1,'building':2,'rail':3,'road':4}; features.sort(key=lambda f:order[f['properties']['kind']]); save(map_cache,{'type':'FeatureCollection','features':features,'source':'OpenStreetMap contributors','generated_at':datetime.datetime.now(datetime.timezone.utc).isoformat()}); print(f'Cartografia: {len(features)} elementi'); break
-        except Exception as exc: print(f'::warning::Overpass {endpoint}: {exc}')
-if map_cache.exists(): shutil.copyfile(map_cache,DIST/'maps/modena.geojson')
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp=pathlib.Path(tmp); regional=tmp/'region.osm.pbf'; city=tmp/'modena.osm.pbf'; output=tmp/'modena.json'
+            subprocess.run(['curl','--fail','--location','--retry','2','--retry-delay','5','--connect-timeout','20','--max-time','420','-o',str(regional),'https://download.geofabrik.de/europe/italy/nord-est-latest.osm.pbf'],check=True)
+            subprocess.run(['osmium','extract','-b','10.865,44.605,10.985,44.690','-s','complete_ways',str(regional),'-o',str(city)],check=True,timeout=240)
+            subprocess.run([sys.executable,str(ROOT/'scripts/cartografia.py'),str(city),str(output)],check=True,timeout=240)
+            shutil.copyfile(output,map_cache.with_suffix('.tmp')); map_cache.with_suffix('.tmp').replace(map_cache)
+    except Exception as exc: print(f'::warning::Cartografia Geofabrik non generata: {exc}.')
+if map_cache.exists(): shutil.copyfile(map_cache,DIST/'maps/modena.json')
 else:
-    save(DIST/'maps/modena.geojson',{'type':'FeatureCollection','features':[]}); print('::warning::Cartografia offline non disponibile; sarà ritentata al prossimo aggiornamento.')
+    save(DIST/'maps/modena.json',{'schema':2,'map':{'type':'FeatureCollection','features':[]},'graph':{'nodes':[],'edges':[]},'streets':[],'addresses':[]}); print('::warning::Cartografia e routing offline non disponibili; sarà ritentata al prossimo aggiornamento.')
 # Local Leaflet is downloaded by the workflow; no CDN dependency on iPhone.
 vendor=DIST/'vendor'; vendor.mkdir(exist_ok=True); src=ROOT/'node_modules'/'leaflet';
 for f in ['leaflet.js','leaflet.css']: shutil.copyfile(src/'dist'/f,vendor/f)
 shutil.copytree(src/'dist'/'images',vendor/'images'); shutil.copyfile(src/'LICENSE',vendor/'LICENSE')
+font=ROOT/'node_modules'/'@fontsource-variable'/'manrope'; (vendor/'fonts').mkdir(exist_ok=True)
+for subset in ['latin','latin-ext']:
+    f=f'manrope-{subset}-wght-normal.woff2'; shutil.copyfile(font/'files'/f,vendor/'fonts'/f)
+shutil.copyfile(font/'LICENSE',vendor/'fonts'/'LICENSE')
 # Version the SW by the exact published content, not the date of the run.
 h=hashlib.sha256()
 for p in sorted(DIST.rglob('*')):
